@@ -1,0 +1,6 @@
+[asterisk]
+enabled = true
+logpath = /var/log/asterisk/messages.log
+backend = auto
+maxretry = 5
+bantime = 1h
