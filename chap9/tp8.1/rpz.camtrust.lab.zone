@@ -1,0 +1,11 @@
+$TTL 300
+@ SOA localhost. root.localhost. 1 3600 600 86400 300
+ NS localhost.
+momo-verif-cm.example CNAME .
+*.momo-verif-cm.example CNAME .
+camtrust-securite.example CNAME .
+*.camtrust-securite.example CNAME .
+tunnel-c2.example CNAME .
+*.tunnel-c2.example CNAME .
+use-application-dns.net CNAME .
+*.use-application-dns.net CNAME .

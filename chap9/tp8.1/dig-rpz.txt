@@ -1,0 +1,6 @@
+Commandes : dig @10.10.100.10 <nom>
+
+momo-verif-cm.example     → status: NXDOMAIN, flags: qr aa rd ra
+www.tunnel-c2.example     → status: NXDOMAIN, flags: qr aa rd ra
+camtrust-securite.example → status: NXDOMAIN, flags: qr aa rd ra
+use-application-dns.net   → status: NXDOMAIN, flags: qr aa rd ra

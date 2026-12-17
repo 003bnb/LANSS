@@ -1,0 +1,6 @@
+Commande : dig @10.10.100.10 dnssec-failed.org A
+
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 56725
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+SERVFAIL : validation DNSSEC refusée, protège l'utilisateur contre une réponse falsifiée.
