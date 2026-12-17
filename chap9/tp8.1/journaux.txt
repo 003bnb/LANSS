@@ -1,0 +1,11 @@
+Extrait de /var/log/syslog (Unbound) :
+
+2026-12-15T17:28:42.153081+00:00 ubuntu-server unbound: [4258:0] info: rpz: applied [rpz-camtrust] momo-verif-cm.example. rpz-nxdomain 10.10.100.10@57489 momo-verif-cm.example. A IN
+2026-12-15T17:28:42.212005+00:00 ubuntu-server unbound: [4258:0] info: rpz: applied [rpz-camtrust] *.tunnel-c2.example. rpz-nxdomain 10.10.100.10@58288 www.tunnel-c2.example. A IN
+2026-12-15T17:28:42.251835+00:00 ubuntu-server unbound: [4258:0] info: rpz: applied [rpz-camtrust] camtrust-securite.example. rpz-nxdomain 10.10.100.10@48234 camtrust-securite.example. A IN
+...
+
+Statistiques :
+- Total lignes rpz-camtrust : 192
+- Requêtes depuis PC-ADMIN 10.10.100.50 : 184 (rafale)
+- Domaines distincts sous tunnel-c2.example : 184 (un UUID par requête)

@@ -1,0 +1,6 @@
+Commande : dig @10.10.100.10 isc.org A +dnssec
+
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 47297
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 5, AUTHORITY: 0, ADDITIONAL: 1
+
+Indicateur ad présent : signature DNSSEC validée.
