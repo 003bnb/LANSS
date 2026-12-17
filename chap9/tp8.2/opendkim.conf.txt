@@ -1,0 +1,8 @@
+Syslog yes
+UMask 002
+Domain camtrust.lab
+KeyFile /etc/opendkim/keys/camtrust.lab/s2026.private
+Selector s2026
+Socket inet:8891@localhost
+PidFile /run/opendkim/opendkim.pid
+OversignHeaders From

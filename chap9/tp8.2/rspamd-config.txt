@@ -1,0 +1,30 @@
+# /etc/rspamd/local.d/spf.conf
+enabled = true;
+
+# /etc/rspamd/local.d/dkim.conf
+enabled = true;
+
+# /etc/rspamd/local.d/dmarc.conf
+enabled = true;
+
+# /etc/rspamd/local.d/milter_headers.conf
+skip_local = false;
+skip_authenticated = false;
+extended_spam_headers = true;
+use = ["x-spamd-result", "authentication-results", "x-spam-status", "x-spam-level"];
+
+# /etc/rspamd/local.d/force_actions.conf
+rules {
+  DMARC_FAIL_ADD_HEADER {
+    action = "add_header";
+    expression = "DMARC_POLICY_QUARANTINE";
+    message = "DMARC quarantine: add X-Spam header";
+  }
+}
+
+# /etc/rspamd/override.d/options.inc
+local_addrs = ["127.0.0.0/8", "::1", "203.0.113.25/32"];
+
+# Note : Rspamd classe 10.0.0.0/8 comme réseau local par défaut et ne vérifie
+# pas SPF/DKIM/DMARC pour MAIL-CTB. On retire 10.0.0.0/8 pour forcer les contrôles.
+# Configuration validée : rspamadm configtest -> syntax OK.

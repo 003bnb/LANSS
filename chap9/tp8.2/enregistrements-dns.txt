@@ -1,0 +1,26 @@
+Enregistrements publiés sur SRV-DNS (10.10.100.10) :
+
+SPF   : camtrust.lab. TXT
+        "v=spf1 ip4:10.10.200.20 -all"
+
+DKIM  : s2026._domainkey.camtrust.lab. TXT
+        "v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxoGxDeBJCPaRESAgNCsqrttRIGzxbwMkZKu5X1GL5MyLP7luzp7AEhnJ6qyJyHfaGO1bWxiBeeTkAztSWizUxaPJ4H4RtsXyJEr7Sf59F2xDTV21R8aHCclKTRYwVKY5AJFVvG79E87GPedOW3hH5bZEqgOwvAKeLFKS1kY1sMY54j+iP9IVMWiWT7VPDEgUV2Pte8xxcL2P198LqrXd4F+OaNOhecVgbvDBMXIAyJP6cOjGPIuRW7H3lnoK1Wr7AgPJEoWncgr/1jn7Gobu5LwsMQT+JNaTDVCKH1CYAIUlltAy8CC5WUypbPYtV870sw0DHOaal7nBSLwN/TxBxwIDAQAB"
+
+DMARC : _dmarc.camtrust.lab. TXT
+        "v=DMARC1; p=quarantine; rua=mailto:postmaster@camtrust.lab"
+
+Partenaire : partenaire.lab. TXT "v=spf1 ip4:203.0.113.25 -all" ; mx.partenaire.lab. A 203.0.113.25
+
+Sorties dig depuis MIX-PART (203.0.113.25) :
+
+root@ubuntu-server:~# dig camtrust.lab TXT +short
+"v=spf1 ip4:10.10.200.20 -all"
+
+root@ubuntu-server:~# dig s2026._domainkey.camtrust.lab TXT +short
+"v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxoGxDeBJCPaRESAgNCsqrttRIGzxbwMkZKu5X1GL5MyLP7luzp7AEhnJ6qyJyHfaGO1bWxiBeeTkAztSWizUxaPJ4H4RtsXyJEr7Sf59F2xDTV21R8aHCclKTRYwVKY5" "AJFVvG79E87GPedOW3hH5bZEqgOwvAKeLFKS1kY1sMY54j+iP9IVMWiWT7VPDEgUV2Pte8xxcL2P198LqrXd4F+OaNOhecVgbvDBMXIAyJP6cOjGPIuRW7H3lnoK1Wr7AgPJEoWncgr/1jn7Gobu5LwsMQT+JNaTDVCKH1CYAIUlltAy8CC5WUypbPYtV870sw0DHOaa" "l7nBSLwN/TxBxwIDAQAB"
+
+root@ubuntu-server:~# dig _dmarc.camtrust.lab TXT +short
+"v=DMARC1; p=quarantine; rua=mailto:postmaster@camtrust.lab"
+
+Note : la clé DKIM (RSA 2048) dépasse 255 octets, Unbound la découpe en 3 chaînes TXT.
+Leur concaténation donne la clé complète p=MIIBI...IDAQAB. Clé publique uniquement.

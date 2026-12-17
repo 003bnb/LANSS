@@ -1,0 +1,77 @@
+=== Cas 1 — Envoi légitime (MAIL-CTB -> MIX-PART, signé DKIM) ===
+
+From alice@camtrust.lab  Wed Dec 16 04:25:46 2026
+Return-Path: <alice@camtrust.lab>
+Received: from mail.camtrust.lab (unknown [10.10.200.20])
+	by mx.partenaire.lab (Postfix) with ESMTP id DEEE94001D
+Authentication-Results: mx.partenaire.lab;
+	dkim=pass header.d=camtrust.lab header.s=s2026 header.b=iZkxV4HR;
+	spf=pass (mx.partenaire.lab: domain of alice@camtrust.lab designates 10.10.200.20 as permitted sender) smtp.mailfrom=alice@camtrust.lab;
+	dmarc=pass (policy=quarantine) header.from=camtrust.lab
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=camtrust.lab; s=s2026;
+	t=1797395131; bh=/Qg7+EaqxqjJmdJ8rF1IAHmLBBErlts/PkkLUU3SpEc=;
+	h=Date:To:From:Subject:From;
+	b=iZkxV4HRRK+CnLPQgfiChYseveXyRznXcO8jD3avjyzv0B9WDa8MLW9pgCH9bdtuU...
+X-Spamd-Result: default: False [3.20 / 15.00];
+	DMARC_POLICY_ALLOW(-0.50)[camtrust.lab,quarantine];
+	R_DKIM_ALLOW(-0.20)[camtrust.lab:s=s2026];
+	R_SPF_ALLOW(-0.20)[+ip4:10.10.200.20];
+X-Spam-Status: No, score=3.20
+X-Spam-Level: ***
+X-Rspamd-Action: no action
+
+=== Cas 2 — Envoi usurpé n° 2 (SRV-DNS 10.10.100.10 -> MIX-PART, sans DKIM) ===
+
+From alice@camtrust.lab  Wed Dec 16 04:32:40 2026
+Return-Path: <alice@camtrust.lab>
+Received: from attacker.example (unknown [10.10.100.10])
+	by mx.partenaire.lab (Postfix) with ESMTP id 335D14002B
+Authentication-Results: mx.partenaire.lab;
+	dkim=none;
+	spf=fail (mx.partenaire.lab: domain of alice@camtrust.lab does not designate 10.10.100.10 as permitted sender) smtp.mailfrom=alice@camtrust.lab;
+	dmarc=fail reason="No valid SPF, No valid DKIM" header.from=camtrust.lab (policy=quarantine)
+From: alice@camtrust.lab
+Subject: Test usurpation 2
+X-Spamd-Result: default: False [7.30 / 15.00];
+	HFILTER_HOSTNAME_UNKNOWN(2.50)[];
+	DMARC_POLICY_QUARANTINE(1.50)[camtrust.lab : No valid SPF, No valid DKIM,quarantine];
+	RDNS_NONE(1.00)[];
+	R_SPF_FAIL(1.00)[-all];
+	HFILTER_HELO_IP_A(1.00)[attacker.example];
+	...
+	FORCE_ACTION_DMARC_FAIL_ADD_HEADER(0.00)[add_header]
+X-Spam-Status: Yes, score=7.30
+X-Spam-Level: *******
+X-Rspamd-Action: add header
+X-Rspamd-Pre-Result: action=add header; module=force_actions;
+X-Spam: Yes
+
+=== Cas 3 — Hameçonnage « Mobile Money » (SRV-DNS -> MIX-PART) ===
+
+From service@mtn-mobilemoney.cam  Wed Dec 16 04:34:03 2026
+Return-Path: <service@mtn-mobilemoney.cam>
+Received: from webmail.mtn-mobilemoney.cam (unknown [10.10.100.10])
+	by mx.partenaire.lab (Postfix) with ESMTP id 70495401BE
+Authentication-Results: mx.partenaire.lab;
+	dkim=none;
+	spf=none (mx.partenaire.lab: domain of service@mtn-mobilemoney.cam has no SPF policy when checking 10.10.100.10) smtp.mailfrom=service@mtn-mobilemoney.cam;
+	dmarc=none
+From: "Mobile Money" <service@mtn-mobilemoney.cam>
+Reply-To: collect@evil-domain.com
+Subject: URGENT: votre compte Mobile Money sera bloque
+X-Spamd-Result: default: False [7.30 / 15.00];
+	HFILTER_HOSTNAME_UNKNOWN(2.50)[];
+	HFILTER_FROMHOST_NORES_A_OR_MX(1.50)[mtn-mobilemoney.cam];
+	HFILTER_HELO_IP_A(1.00)[webmail.mtn-mobilemoney.cam];
+	RDNS_NONE(1.00)[];
+	AUTH_NA(1.00)[];
+	HFILTER_HELO_NORES_A_OR_MX(0.30)[webmail.mtn-mobilemoney.cam];
+	REPLYTO_DOM_NEQ_FROM_DOM(0.00)[];
+	HAS_REPLYTO(0.00)[collect@evil-domain.com];
+	DMARC_NA(0.00)[mtn-mobilemoney.cam];
+	R_SPF_NA(0.00)[no SPF record];
+	R_DKIM_NA(0.00)[];
+X-Spam-Status: Yes, score=7.30
+X-Spam-Level: *******
+X-Rspamd-Action: add header
+X-Spam: Yes
