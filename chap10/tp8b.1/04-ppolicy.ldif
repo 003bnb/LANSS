@@ -1,0 +1,34 @@
+# Module ppolicy
+dn: cn=module{0},cn=config
+changetype: modify
+add: olcModuleLoad
+olcModuleLoad: ppolicy
+
+dn: olcOverlay=ppolicy,olcDatabase={1}mdb,cn=config
+changetype: add
+objectClass: olcOverlayConfig
+objectClass: olcPPolicyConfig
+olcOverlay: ppolicy
+olcPPolicyDefault: cn=default,ou=policies,dc=camtrust,dc=lab
+olcPPolicyUseLockout: TRUE
+
+dn: ou=policies,dc=camtrust,dc=lab
+changetype: add
+objectClass: organizationalUnit
+ou: policies
+
+dn: cn=default,ou=policies,dc=camtrust,dc=lab
+changetype: add
+objectClass: device
+objectClass: pwdPolicy
+cn: default
+pwdAttribute: userPassword
+pwdMinLength: 12
+pwdMaxFailure: 5
+pwdLockout: TRUE
+pwdLockoutDuration: 900
+pwdExpireWarning: 604800
+pwdInHistory: 5
+pwdMustChange: TRUE
+pwdAllowUserChange: TRUE
+pwdSafeModify: TRUE
